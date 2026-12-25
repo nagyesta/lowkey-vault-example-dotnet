@@ -19,19 +19,25 @@ namespace src
             _credential = credential;
         }
 
-        public byte[] Encrypt(string clearText)
+        public byte[] Encrypt(string clearText, bool disableChallengeResourceVerification)
         {
             var key = _keyClient.GetKey(_keyName).Value;
-            CryptographyClientOptions options = new CryptographyClientOptions(CryptographyClientOptions.ServiceVersion.V7_3);
+            CryptographyClientOptions options = new CryptographyClientOptions(CryptographyClientOptions.ServiceVersion.V7_4)
+            {
+                DisableChallengeResourceVerification = disableChallengeResourceVerification
+            };
             return new CryptographyClient(new Uri(key.Key.Id), _credential, options)
                 .Encrypt(EncryptParameters.RsaOaep256Parameters(Encoding.UTF8.GetBytes(clearText)))
                 .Ciphertext;
         }
         
-        public string Decrypt(byte[] cipherText)
+        public string Decrypt(byte[] cipherText, bool disableChallengeResourceVerification)
         {
             var key = _keyClient.GetKey(_keyName).Value;
-            CryptographyClientOptions options = new CryptographyClientOptions(CryptographyClientOptions.ServiceVersion.V7_3);
+            CryptographyClientOptions options = new CryptographyClientOptions(CryptographyClientOptions.ServiceVersion.V7_4)
+            {
+                DisableChallengeResourceVerification = disableChallengeResourceVerification
+            };
             var decrypted = new CryptographyClient(new Uri(key.Key.Id), _credential, options)
                 .Decrypt(DecryptParameters.RsaOaep256Parameters(cipherText))
                 .Plaintext;

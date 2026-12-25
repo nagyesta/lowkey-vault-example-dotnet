@@ -34,8 +34,8 @@ namespace test
             var underTest = new AzureKeyVaultKeyRepository(keyClient, credential, keyName);
             
             //when
-            var encrypted = underTest.Encrypt(secretMessage);
-            var decrypted = underTest.Decrypt(encrypted);
+            var encrypted = underTest.Encrypt(secretMessage, true);
+            var decrypted = underTest.Decrypt(encrypted, true);
 
             //then
             Assert.AreEqual(secretMessage, decrypted);

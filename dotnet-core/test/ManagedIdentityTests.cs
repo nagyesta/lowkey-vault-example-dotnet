@@ -24,7 +24,7 @@ namespace test
             //given
             const string secretMessage = "a secret message";
             TokenCredential credential = new DefaultAzureCredential(); // Will use Assumed Identity container
-            var options = new KeyClientOptions(KeyClientOptions.ServiceVersion.V7_6)
+            var options = new KeyClientOptions(KeyClientOptions.ServiceVersion.V2025_07_01)
             {
                 DisableChallengeResourceVerification = true
             };
@@ -36,7 +36,10 @@ namespace test
                 KeyOperations = { KeyOperation.Encrypt, KeyOperation.Decrypt, KeyOperation.WrapKey, KeyOperation.UnwrapKey }
             };
             keyClient.CreateKey(keyName, KeyType.Rsa, createRsaKeyOptions);
-            var cryptographyClientOptions = new CryptographyClientOptions(CryptographyClientOptions.ServiceVersion.V7_6);
+            var cryptographyClientOptions = new CryptographyClientOptions(CryptographyClientOptions.ServiceVersion.V2025_07_01)
+            {
+                DisableChallengeResourceVerification = true
+            };
             var underTest = new AzureKeyVaultKeyRepository(keyClient, credential, keyName, GetClientOptions(cryptographyClientOptions));
             
             //when
@@ -61,7 +64,7 @@ namespace test
             const string userName = "admin";
             const string password = "secret123";
             TokenCredential credential = new DefaultAzureCredential(); // Will use Assumed Identity container
-            var options = new SecretClientOptions(SecretClientOptions.ServiceVersion.V7_6)
+            var options = new SecretClientOptions(SecretClientOptions.ServiceVersion.V2025_07_01)
             {
                 DisableChallengeResourceVerification = true
             };
@@ -93,11 +96,11 @@ namespace test
             const string certificateName = "certificate";
             const string subject = "CN=example.com";
             TokenCredential credential = new DefaultAzureCredential(); // Will use Assumed Identity container
-            var secretClientOptions = new SecretClientOptions(SecretClientOptions.ServiceVersion.V7_6)
+            var secretClientOptions = new SecretClientOptions(SecretClientOptions.ServiceVersion.V2025_07_01)
             {
                 DisableChallengeResourceVerification = true
             };
-            var certificateClientOptions = new CertificateClientOptions(CertificateClientOptions.ServiceVersion.V7_6)
+            var certificateClientOptions = new CertificateClientOptions(CertificateClientOptions.ServiceVersion.V2025_07_01)
             {
                 DisableChallengeResourceVerification = true
             };
