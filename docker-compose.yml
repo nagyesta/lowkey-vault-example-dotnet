@@ -2,7 +2,7 @@
 services:
   lowkey-vault:
     container_name: lowkey-vault-dotnet
-    image: nagyesta/lowkey-vault:7.4.38@sha256:703b88c010ca3c3c54cee44ee099cf582d5f7519c6ba098da7b48347d22b6908
+    image: nagyesta/lowkey-vault:8.0.0@sha256:f737198418306f14d17db76c4e9087ce20ac89b3575c4e5b9d6eccb5a27439cf
     ports:
       - "8080:8080"
       - "8443:8443"
